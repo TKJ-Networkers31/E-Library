@@ -94,7 +94,7 @@ jobs:
         run: docker build -t ${{ secrets.DOCKER_USERNAME }}/e-library-frontend:latest ./frontend
 
       - name: compose up and run tests
-        run: docker compose up -d --wait --wait-timeout 90s
+        run: docker compose up -d --wait --wait-timeout 90
           
       - name: push docker images
         run: |
