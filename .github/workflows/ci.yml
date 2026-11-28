@@ -96,8 +96,8 @@ jobs:
 
       - name: make file
         run: |
-        mkdir -p ./secrets
-        echo "${{ secrets.DB_PASS }}" >> ./secrets/db_pass.txt
+          mkdir -p ./secrets
+          echo "${{ secrets.DB_PASS }}" >> ./secrets/db_pass.txt
 
       - name: build and push docker image backend
         run: docker build -t ${{ secrets.DOCKER_USERNAME }}/e-library-api:${{ env.APP_VERSION }} ./backend
