@@ -94,10 +94,19 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
-      - name: make file
+      - name: make file secrets
         run: |
           mkdir -p ./secrets
           echo "${{ secrets.DB_PASS }}" >> ./secrets/db_pass.txt
+
+      - name: make file .env
+        run: |
+          cat << 'EOF' > ./.env
+          DOCKER_USERNAME=lidevops
+          DB_NAME=${{ env.DB_NAME }}
+          DB_USER=${{ env.DB_USER }}
+          DB_PASSWORD_FILE=${{ env.DB_PASSWORD_FILE }}
+          APP_VERSION=${{ env.APP_VERSION }}
 
       - name: build and push docker image backend
         run: docker build -t ${{ secrets.DOCKER_USERNAME }}/e-library-api:${{ env.APP_VERSION }} ./backend
