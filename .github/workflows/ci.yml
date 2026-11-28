@@ -126,6 +126,16 @@ jobs:
           docker compose logs --no-color --timestamps api
           docker inspect e-library-api \
             --format '{{json .State.Health}}'
+
+      - name: Debug Backend
+        if: always()
+        run: |
+          echo "===== BACKEND LOGS ====="
+          docker compose logs --no-color --tail=200 backend
+
+          echo "===== CONTAINER INSPECT ====="
+          docker inspect e-library-api \
+            --format 'ExitCode={{.State.ExitCode}} Error={{.State.Error}}'
           
       - name: login to docker hub
         uses: docker/login-action@v3
