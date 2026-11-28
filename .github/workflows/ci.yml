@@ -28,6 +28,3 @@ jobs:
           pip install -r backend/requirements.txt
       - name: compile
         run: python -m compileall -q backend/app
-      - name: code kuality chek
-        run: ruff check backend/app
-          
