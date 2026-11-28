@@ -95,7 +95,7 @@ jobs:
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: make file
-        run: echo "appuser123" >> ${{ secrets.DB_PASSWORDFILE }}
+        run: echo "appuser123" >> ${{ secrets.DB_PASSWORDFILE }}/db_pass.txt
 
       - name: build and push docker image backend
         run: docker build -t ${{ secrets.DOCKER_USERNAME }}/e-library-api:${{ env.APP_VERSION }} ./backend
