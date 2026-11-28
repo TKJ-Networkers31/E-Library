@@ -24,7 +24,7 @@ services:
 
   frontend:
     container_name: e-library-frontend
-    image: e-library-frontend:${APP_VERSION}
+    image: ${DOCKER_USERNAME}/e-library-frontend:${APP_VERSION}
     build:
       context: ./frontend
       dockerfile: Dockerfile
@@ -44,7 +44,7 @@ services:
 
   backend:
     container_name: e-library-api
-    image: e-library-api:${APP_VERSION}
+    image: ${DOCKER_USERNAME}/e-library-api:${APP_VERSION}
     build:
       context: ./backend
       dockerfile: Dockerfile

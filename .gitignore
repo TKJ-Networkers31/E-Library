@@ -1,4 +1,15 @@
-*.env*
-.ruff_cache
-.pytest_cache
-secrets/*
+# Environment variables
+*.env
+*.env.*
+
+# Python
+.ruff_cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+# Node.js
+node_modules/
+
+# Secrets
+secrets/

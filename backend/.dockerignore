@@ -1,2 +1,6 @@
 *.env
+*.env.example
 Dockerfile
+.pytest_cache/*
+.ruff_cache/*
+*/__pycache__/*
