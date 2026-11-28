@@ -50,7 +50,7 @@ jobs:
       - name: code kuality chek
         run: ruff check backend/app
       - name: test integration database
-        run: pg_isready -h localhost -p 5432 -U ${{ vars.POSTGRES_USER }} -d ${{ vars.POSTGRES_DB }} -t 
+        run: pg_isready -h localhost -p 5432 -U ${{ vars.POSTGRES_USER }} -d ${{ vars.POSTGRES_DB }} 
         
   frontend:
     runs-on: ubuntu-latest
