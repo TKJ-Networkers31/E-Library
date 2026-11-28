@@ -88,7 +88,7 @@ jobs:
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: build and push docker image backend
-        runs: docker build -t ${{ secrets.DOCKER_USERNAME }}/e-library-api:latest ./backend
+        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/e-library-api:latest ./backend
 
       - name: build and push docker image frontend
         run: docker build -t ${{ secrets.DOCKER_USERNAME }}/e-library-frontend:latest ./frontend
