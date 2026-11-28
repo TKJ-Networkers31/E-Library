@@ -88,12 +88,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-      - name: login to docker hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_PASSWORD }}
-
+      
       - name: make file secrets
         run: |
           mkdir -p ./secrets
@@ -110,7 +105,10 @@ jobs:
           EOF
 
       - name: make file .env.app
-        run: echo "${{ secrets.DB_URL }}" >> ./backend/.app.env
+        run: |
+          echo "DATABASE_URL=$DATABASE_URL" > ./backend/.app.env
+        env:
+          DATABASE_URL: ${{ env.DATABASE_URL }}
 
       - name: build and push docker image backend
         run: docker build -t ${{ secrets.DOCKER_USERNAME }}/e-library-api:${{ env.APP_VERSION }} ./backend
@@ -121,6 +119,12 @@ jobs:
       - name: compose up and run tests
         run: docker compose up -d --wait --wait-timeout 90
           
+      - name: login to docker hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
       - name: push docker images
         run: |
           docker push ${{ secrets.DOCKER_USERNAME }}/e-library-api:${{ env.APP_VERSION }}
