@@ -13,6 +13,7 @@ env:
   POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
   POSTGRES_DB: ${{ vars.POSTGRES_DB }}
   DATABASE_URL: postgresql://${{ vars.POSTGRES_USER }}:${{ secrets.POSTGRES_PASSWORD }}@localhost:5432/${{ vars.POSTGRES_DB }}
+  APP_VERSION: ${{ vars.APP_VERSION }}
 
 jobs:
   backend:
@@ -79,6 +80,12 @@ jobs:
 
     needs: [backend, frontend]
 
+    env:
+      DB_NAME: ${{ secrets.DB_NAME }}
+      DB_USER: ${{ secrets.DB_USER }}
+      DB_PASSWORD_FILE: ${{ secrets.DB_PASSWORD_FILE }}
+      APP_VERSION : ${{ secrets.APP_VERSION }}
+
     steps:
       - uses: actions/checkout@v7
       - name: login to docker hub
@@ -87,17 +94,20 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
+      - name: make file
+        run: echo "appuser123" >> ${{ secrets.DB_PASSWORDFILE }}
+
       - name: build and push docker image backend
-        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/e-library-api:latest ./backend
+        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/e-library-api:${{ env.APP_VERSION }} ./backend
 
       - name: build and push docker image frontend
-        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/e-library-frontend:latest ./frontend
+        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/e-library-frontend:${{ env.APP_VERSION }} ./frontend
 
       - name: compose up and run tests
         run: docker compose up -d --wait --wait-timeout 90
           
       - name: push docker images
         run: |
-          docker push ${{ secrets.DOCKER_USERNAME }}/e-library-api:latest
-          docker push ${{ secrets.DOCKER_USERNAME }}/e-library-frontend:latest
+          docker push ${{ secrets.DOCKER_USERNAME }}/e-library-api:${{ env.APP_VERSION }}
+          docker push ${{ secrets.DOCKER_USERNAME }}/e-library-frontend:${{ env.APP_VERSION }}
       
