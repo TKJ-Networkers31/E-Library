@@ -118,6 +118,14 @@ jobs:
 
       - name: compose up and run tests
         run: docker compose up -d --wait --wait-timeout 120
+
+      - name: Debug containers
+        if: always()
+        run: |
+          docker compose ps -a
+          docker compose logs --no-color --timestamps api
+          docker inspect e-library-api \
+            --format '{{json .State.Health}}'
           
       - name: login to docker hub
         uses: docker/login-action@v3
