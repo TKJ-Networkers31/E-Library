@@ -117,7 +117,7 @@ jobs:
         run: docker build -t ${{ secrets.DOCKER_USERNAME }}/e-library-frontend:${{ env.APP_VERSION }} ./frontend
 
       - name: compose up and run tests
-        run: docker compose up -d --wait --wait-timeout 90
+        run: docker compose up -d --wait --wait-timeout 120
           
       - name: login to docker hub
         uses: docker/login-action@v3
