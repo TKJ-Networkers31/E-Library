@@ -108,6 +108,9 @@ jobs:
           DB_PASSWORD_FILE=${{ env.DB_PASSWORD_FILE }}
           APP_VERSION=${{ env.APP_VERSION }}
 
+      - name: make file .env.app
+        run: echo "${{ secrets.DB_URL }}" >> ./backend/app/.env.app 
+
       - name: build and push docker image backend
         run: docker build -t ${{ secrets.DOCKER_USERNAME }}/e-library-api:${{ env.APP_VERSION }} ./backend
 
