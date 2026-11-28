@@ -84,7 +84,7 @@ jobs:
       DB_NAME: ${{ secrets.DB_NAME }}
       DB_USER: ${{ secrets.DB_USER }}
       DB_PASSWORD_FILE: ${{ secrets.DB_PASSWORD_FILE }}
-      APP_VERSION : ${{ secrets.APP_VERSION }}
+      APP_VERSION : ${{ vars.APP_VERSION }}
 
     steps:
       - uses: actions/checkout@v7
@@ -95,7 +95,7 @@ jobs:
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: make file
-        run: echo "appuser123" >> ${{ secrets.DB_PASSWORDFILE }}/db_pass.txt
+        run: echo "${{ secrets.DB_PASS }}" >> ./secrets/db_pass.txt
 
       - name: build and push docker image backend
         run: docker build -t ${{ secrets.DOCKER_USERNAME }}/e-library-api:${{ env.APP_VERSION }} ./backend
