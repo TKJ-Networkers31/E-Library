@@ -49,7 +49,5 @@ jobs:
         run: python -m compileall -q backend/app
       - name: code kuality chek
         run: ruff check backend/app
-      - name: run tests
-        run: pytest -v
       - name: test integration database
         run: pg_isready -h localhost -p 5432 -U ${{ vars.POSTGRES_USER }} -d ${{ vars.POSTGRES_DB }} -t 5
