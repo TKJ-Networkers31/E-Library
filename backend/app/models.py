@@ -1,6 +1,8 @@
-from datetime import datetime, timezone
-from sqlalchemy import String, Integer, DateTime, ForeignKey, Text
+from datetime import UTC, datetime
+
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+
 from .database import Base
 
 
@@ -17,7 +19,7 @@ class Book(Base):
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     total_copies: Mapped[int] = mapped_column(Integer, default=1)
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
+        DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
 
     loans: Mapped[list["Loan"]] = relationship(back_populates="book")
@@ -30,7 +32,7 @@ class Loan(Base):
     book_id: Mapped[int] = mapped_column(ForeignKey("books.id"), index=True)
     borrower_name: Mapped[str] = mapped_column(String(160))
     borrowed_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
+        DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
     returned_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True

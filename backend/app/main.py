@@ -1,12 +1,13 @@
-from datetime import datetime, timezone
 import os
-from fastapi import FastAPI, Depends, HTTPException, Query, status
+from datetime import UTC, datetime
+
+from fastapi import Depends, FastAPI, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import select, func
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from .database import Base, engine, get_db
 from . import models, schemas
+from .database import Base, engine, get_db
 
 # For this learning project, tables are created automatically on startup.
 # For production, use Alembic migrations instead.
@@ -114,7 +115,7 @@ def update_book(
     if not book:
         raise HTTPException(status_code=404, detail="Buku tidak ditemukan.")
     changes = payload.model_dump(exclude_unset=True)
-    if "isbn" in changes and changes["isbn"]:
+    if changes.get("isbn"):
         duplicate = db.scalar(
             select(models.Book).where(
                 models.Book.isbn == changes["isbn"],
@@ -169,7 +170,6 @@ def delete_book(book_id: int, db: Session = Depends(get_db)):
         )
     db.delete(book)
     db.commit()
-    return None
 
 
 @app.get("/api/loans", response_model=list[schemas.LoanRead], tags=["Loans"])
@@ -211,7 +211,7 @@ def return_book(loan_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Data peminjaman tidak ditemukan.")
     if loan.returned_at is not None:
         raise HTTPException(status_code=409, detail="Buku ini sudah dikembalikan.")
-    loan.returned_at = datetime.now(timezone.utc)
+    loan.returned_at = datetime.now(UTC)
     db.commit()
     db.refresh(loan)
     return loan
