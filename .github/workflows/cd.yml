@@ -3,7 +3,7 @@ on:
   workflow_run:
     workflows:
       - e-library CI
-    type:
+    types:
       - completed
     branches:
       - main
@@ -15,6 +15,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+
+      - name: Check VPS Host Fingerprint
+        env:
+          TARGET_HOST: ${{ secrets.HOST_SSH }}
+          TARGET_PORT: ${{ secrets.PORT_SSH }}
+        run: |
+          echo "Checking VPS host keys..."
+          ssh-keyscan -T 5 -p "$TARGET_PORT" "$TARGET_HOST" 2>/dev/null | ssh-keygen -lf -
+
+
       - name: deploy
         uses: appleboy/ssh-action@v1.2.0
         with:
