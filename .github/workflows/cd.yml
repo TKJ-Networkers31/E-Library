@@ -2,7 +2,7 @@ name: Continious Deployment
 on:
   workflow_run:
     workflows:
-      - ci.yml
+      - e-library CI
     type:
       - completed
     branches:
