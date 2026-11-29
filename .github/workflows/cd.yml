@@ -49,7 +49,22 @@ jobs:
           port: ${{ secrets.PORT_SSH }}
           passphrase: ${{ secrets.SSH_PASSPHRASE }}
           script: |
-            cd /opt/e-library
+            cd /opt/E-Library
+
+            mkdir -p ./secrets
+            echo "${{ secrets.DB_PASS }}" >> ./secrets/db_pass.txt
+
+
+            cat << 'EOF' > ./.env
+            DOCKER_USERNAME=lidevops
+            DB_NAME=${{ env.DB_NAME }}
+            DB_USER=${{ env.DB_USER }}
+            DB_PASSWORD_FILE=${{ env.DB_PASSWORD_FILE }}
+            APP_VERSION=${{ env.APP_VERSION }}
+            EOF
+
+            echo "DATABASE_URL=$DATABASE_URL" > ./backend/.app.env
+
             docker compose pull
             docker compose up -d --remove-orphans
             docker compose ps
