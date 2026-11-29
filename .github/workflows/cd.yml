@@ -24,6 +24,21 @@ jobs:
           echo "Checking VPS host keys..."
           ssh-keyscan -T 5 -p "$TARGET_PORT" "$TARGET_HOST" 2>/dev/null | ssh-keygen -lf -
 
+      - name: Verify VPS Fingerprint
+        env:
+          TARGET_HOST: ${{ secrets.HOST_SSH }}
+          TARGET_PORT: ${{ secrets.PORT_SSH }}
+          EXPECTED: ${{ secrets.HOST_FINGERPRINT }}
+        run: |
+          SCAN=$(ssh-keyscan -T 5 -t ed25519 -p "$TARGET_PORT" "$TARGET_HOST" 2>/dev/null)
+
+          ACTUAL=$(printf '%s\n' "$SCAN" | ssh-keygen -lf - | awk '{print $2}')
+
+          if [ "$ACTUAL" = "$EXPECTED" ]; then
+            echo "FINGERPRINT MATCH"
+          else
+            echo "FINGERPRINT MISMATCH"
+          fi
 
       - name: deploy
         uses: appleboy/ssh-action@v1.2.0
