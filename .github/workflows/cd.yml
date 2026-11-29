@@ -8,6 +8,13 @@ on:
     branches:
       - main
   
+env:
+  POSTGRES_USER: ${{ vars.POSTGRES_USER }}
+  POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+  POSTGRES_DB: ${{ vars.POSTGRES_DB }}
+  DATABASE_URL: ${{ secrets.DB_URL }}
+  APP_VERSION: ${{ vars.APP_VERSION }}
+
 
 jobs:
   deploy:
@@ -15,30 +22,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
-      - name: Check VPS Host Fingerprint
-        env:
-          TARGET_HOST: ${{ secrets.HOST_SSH }}
-          TARGET_PORT: ${{ secrets.PORT_SSH }}
-        run: |
-          echo "Checking VPS host keys..."
-          ssh-keyscan -T 5 -p "$TARGET_PORT" "$TARGET_HOST" 2>/dev/null | ssh-keygen -lf -
-
-      - name: Verify VPS Fingerprint
-        env:
-          TARGET_HOST: ${{ secrets.HOST_SSH }}
-          TARGET_PORT: ${{ secrets.PORT_SSH }}
-          EXPECTED: ${{ secrets.HOST_FINGERPRINT }}
-        run: |
-          SCAN=$(ssh-keyscan -T 5 -t ed25519 -p "$TARGET_PORT" "$TARGET_HOST" 2>/dev/null)
-
-          ACTUAL=$(printf '%s\n' "$SCAN" | ssh-keygen -lf - | awk '{print $2}')
-
-          if [ "$ACTUAL" = "$EXPECTED" ]; then
-            echo "FINGERPRINT MATCH"
-          else
-            echo "FINGERPRINT MISMATCH"
-          fi
 
       - name: deploy
         uses: appleboy/ssh-action@v1.2.0
@@ -63,7 +46,7 @@ jobs:
             APP_VERSION=${{ env.APP_VERSION }}
             EOF
 
-            echo "DATABASE_URL=$DATABASE_URL" > ./backend/.app.env
+            echo "DATABASE_URL=${{ env.DB_URL }}" > ./backend/.app.env
 
             docker compose pull
             docker compose up -d --remove-orphans
