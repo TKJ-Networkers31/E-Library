@@ -1,0 +1,30 @@
+name: Continious Deployment
+on:
+  workflow_run:
+    workflows:
+      - ci.yml
+    type:
+      - completed
+    branches:
+      - main
+  
+
+jobs:
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: deploy
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.HOST_SSH }}
+          username: ${{ secrets.USER_SSH }}
+          key: ${{ secrets.KEY_SSH }}
+          port: ${{ PORT_SSH }}
+          fingerprint: ${{ secrets.HOST_FINGERPRINT }}
+          script: |
+            cd /opt/e-library
+            docker compose pull
+            docker compose up -d --remove-orphans
+            docker compose ps
