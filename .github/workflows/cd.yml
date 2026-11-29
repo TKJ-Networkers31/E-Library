@@ -21,7 +21,7 @@ jobs:
           host: ${{ secrets.HOST_SSH }}
           username: ${{ secrets.USER_SSH }}
           key: ${{ secrets.KEY_SSH }}
-          port: ${{ PORT_SSH }}
+          port: ${{ secrets.PORT_SSH }}
           fingerprint: ${{ secrets.HOST_FINGERPRINT }}
           script: |
             cd /opt/e-library
