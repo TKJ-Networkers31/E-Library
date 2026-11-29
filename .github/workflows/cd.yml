@@ -23,6 +23,7 @@ jobs:
           key: ${{ secrets.KEY_SSH }}
           port: ${{ secrets.PORT_SSH }}
           fingerprint: ${{ secrets.HOST_FINGERPRINT }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
           script: |
             cd /opt/e-library
             docker compose pull
